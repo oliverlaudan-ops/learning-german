@@ -71,11 +71,11 @@ The last six use the shared data-driven advanced-listening renderer. Checked com
 
 ### Pronunciation workshop
 
-The independent **Pronunciation** navigation area teaches vowel length, umlauts, the two common `ch` sounds, German `w`/`z`/`v`, and word stress/sentence melody. Each short lesson combines an English explanation, browser-synthesized German examples and a self-check. It is separate from B1 Exam preparation; it does not record or automatically grade speech and does not persist practice history.
+The independent **Pronunciation** navigation area teaches vowel length, umlauts, the two common `ch` sounds, German `w`/`z`/`v`, and word stress/sentence melody. Each short lesson combines an English explanation, browser-synthesized German examples and a self-check. It is separate from B1 Hören preparation; it does not record or automatically grade speech and does not persist practice history.
 
 ### Goethe B1 Hören preparation
 
-A dedicated **B1 Exam** navigation tab contains:
+A dedicated **B1 Hören** navigation tab contains:
 
 - a focused Teil 1 practice with five texts and ten questions;
 - four full practice sets;
@@ -90,7 +90,7 @@ All four sets have bundled synthetic MP3 recordings: 32 files in total. The brow
 
 The exam-like flow uses shortened preparation pauses and is not a time-faithful 40-minute official simulation. All scripts, questions and recordings are independently created study material.
 
-The confirmed target stored in the current study-plan data is **21 November 2026**. Reading, writing and speaking exam modules are outside the present scope.
+The confirmed target stored in the current study-plan data is **21 November 2026**. Reading and speaking practice are available in dedicated navigation areas; writing exam preparation remains future work.
 
 ## 3. Technical foundation
 
@@ -244,3 +244,11 @@ Before implementing new work:
 6. Update affected documentation and the documentation audit record.
 7. Open a pull request with limitations and verification evidence.
 8. Let GitHub Pages deploy only after merge.
+
+## B1 Sprechen preparation
+
+The **💬 B1 Sprechen** tab provides three original topic sets (leisure/sport, learning, neighbourhood/environment). Each covers collaborative planning, a structured presentation and feedback/questions. German instructions and optional phrase scaffolding are complemented by English help. Solo learners can alternate roles; partner practice is recommended.
+
+The listening navigation is labelled **🎧 B1 Hören** (internal `exam` IDs and existing storage keys remain unchanged). Writing preparation is not implemented.
+
+Speaking content lives in `src/data/goethe-b1-speaking.ts`; `src/ui/goethe-b1-speaking.ts` exports `renderGoetheB1Speaking()` and renders into `speaking-tab`, wired by `dashboard-bootstrap.ts`. Styles live in `src/ui/goethe-b1-speaking.css`. Notes and reflection checkboxes survive step navigation within a round only, and reset on area/profile/set changes or restart. No storage keys, microphone access, recordings, external services or automatic speech grading are added. Completion displays self-reflection, not an exam score. These are Goethe-B1-oriented practice tasks, not official material or a full timed simulation. German content and pedagogical quality require human review.

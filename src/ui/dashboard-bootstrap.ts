@@ -14,6 +14,7 @@ import { attachGoetheB1Entry } from './goethe-b1'
 import { renderPronunciation } from './pronunciation'
 import { renderAdverbWorkshop } from './adverb-workshop'
 import { renderGoetheB1Reading } from './goethe-b1-reading'
+import { renderGoetheB1Speaking } from './goethe-b1-speaking'
 
 const levels = getLevels()
 const listeningOnlyChapterIds = new Set(['b1-ch1'])
@@ -108,6 +109,7 @@ export function enhanceDashboard(): void {
     if (tabName === 'dashboard') refreshDashboard()
     else if (tabName === 'exam') refreshExam()
     else if (tabName === 'adverbs') renderAdverbWorkshop()
+    else if (tabName === 'speaking') renderGoetheB1Speaking()
     else if (tabName === 'reading') renderGoetheB1Reading(__getProfile().id)
     else if (tabName === 'pronunciation') renderPronunciation(document.getElementById('pronunciation-tab'))
     else if (tabName === 'learn') {

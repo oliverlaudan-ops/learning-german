@@ -96,3 +96,7 @@ Replace all 45 Piper-generated MP3 paths with OpenAI API output, preserving scri
 ## Pronunciation workshop — 2026-11-11
 
 Added an independent Pronunciation navigation area with five English-guided sound lessons, browser speech examples and self-check questions. The workshop is separate from B1 Exam preparation, does not capture or grade speech, and stores no practice history. Updated README, CONTEXT and ARCHITECTURE; no application-state or storage changes.
+
+## B1 speaking practice — 2026-12-01
+
+Added data-driven speaking practice, three topic sets, three task stages, optional phrases, ephemeral notes and a self-reflection summary. Renamed the listening tab to B1 Hören without changing IDs/storage. Updated README, CONTEXT and ARCHITECTURE. Added speaking interaction and navigation regression tests. No production deployment or independent pedagogical review is asserted.

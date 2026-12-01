@@ -68,7 +68,7 @@ Own the independent Pronunciation navigation area. `renderPronunciation(containe
 
 ### `src/ui/goethe-b1.ts`, `goethe-b1-full-exam.ts` and `goethe-b1-study-plan.ts`
 
-These modules own the dedicated **B1 Exam** tab that `dashboard-bootstrap.ts` refreshes on navigation and learner-profile changes.
+These modules own the dedicated **B1 Hören** tab that `dashboard-bootstrap.ts` refreshes on navigation and learner-profile changes.
 
 - `attachGoetheB1Entry(container, profileId)` renders the tab entry, launches the focused Teil 1 flow and attaches the study plan.
 - `launchB1FullExam(profileId)` owns the four-set guided/exam-like overlay, audio lifecycle, automatic progression, answer transfer and result persistence.
@@ -443,3 +443,11 @@ Future work should preserve these unless there is a strong reason to change them
 8. **Placement is advisory, not certification.**
 9. **Speaking practice is practice, not automated pronunciation assessment.**
 10. **Mobile usability and audio fallbacks are first-class requirements.**
+
+## B1 Sprechen preparation
+
+The **💬 B1 Sprechen** tab provides three original topic sets (leisure/sport, learning, neighbourhood/environment). Each covers collaborative planning, a structured presentation and feedback/questions. German instructions and optional phrase scaffolding are complemented by English help. Solo learners can alternate roles; partner practice is recommended.
+
+The listening navigation is labelled **🎧 B1 Hören** (internal `exam` IDs and existing storage keys remain unchanged). Writing preparation is not implemented.
+
+Speaking content lives in `src/data/goethe-b1-speaking.ts`; `src/ui/goethe-b1-speaking.ts` exports `renderGoetheB1Speaking()` and renders into `speaking-tab`, wired by `dashboard-bootstrap.ts`. Styles live in `src/ui/goethe-b1-speaking.css`. Notes and reflection checkboxes survive step navigation within a round only, and reset on area/profile/set changes or restart. No storage keys, microphone access, recordings, external services or automatic speech grading are added. Completion displays self-reflection, not an exam score. These are Goethe-B1-oriented practice tasks, not official material or a full timed simulation. German content and pedagogical quality require human review.
