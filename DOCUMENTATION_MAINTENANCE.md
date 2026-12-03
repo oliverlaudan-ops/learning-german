@@ -100,3 +100,8 @@ Added an independent Pronunciation navigation area with five English-guided soun
 ## B1 speaking practice — 2026-12-01
 
 Added data-driven speaking practice, three topic sets, three task stages, optional phrases, ephemeral notes and a self-reflection summary. Renamed the listening tab to B1 Hören without changing IDs/storage. Updated README, CONTEXT and ARCHITECTURE. Added speaking interaction and navigation regression tests. No production deployment or independent pedagogical review is asserted.
+
+
+## B1 reading mock and partner speaking practice — 2026-12-03
+
+Added a five-part original reading mock with evidence-based feedback and role-specific partner speaking practice. README, CONTEXT and ARCHITECTURE distinguish these from the preserved short/guided modes. There is no official assessment, speech recording or new external service. German wording and pedagogical quality remain subject to human review.

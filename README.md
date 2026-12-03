@@ -9,7 +9,9 @@ A personal German-learning portal for English speakers, built around practical A
 - **Placement check:** 21-question in-app diagnostic across A1, A2, and B1 with chapter-level recommendations and optional refreshers. It is a learning recommendation, not an official CEFR exam.
 - **Vocabulary practice:** German↔English, audio dictation, sentence completion, and B1+ sentence typing.
 - **Grammar practice:** cloze and sentence-construction exercises across articles, cases, modal verbs, perfect tense, prefixes, subordinate clauses, Konjunktiv II, relative clauses, and more.
-- **Goethe B1 Lesen:** a dedicated reading-preparation area with four original texts, twelve comprehension questions, guided and independent answer-at-the-end modes, answer explanations, and an English-supported adverb guide. Practice history is stored locally per learner profile; the material is not official Goethe content.\n- **Pronunciation:** a separate workshop with English explanations, German audio examples and self-check exercises for vowel length, umlauts, `ch`, consonants, stress and sentence melody. It is independent of B1 exam preparation.
+- **Goethe B1 Lesen:** four short reading exercises, an adverb guide and a separate five-part practice exam with 30 questions.
+- **Goethe B1 Sprechen:** guided practice for all three tasks and a partner mode for live practice with a friend.
+- **Pronunciation:** a separate workshop with English explanations, German audio examples and self-check exercises for vowel length, umlauts, `ch`, consonants, stress and sentence melody. It is independent of B1 exam preparation.
 - **Smart review:** five-box Leitner spaced repetition with local review state.
 - **Profiles and progress:** multiple learner profiles, quiz history, level/chapter progress, streaks, achievements, category statistics, and placement results are stored in the browser.
 
@@ -47,7 +49,13 @@ Skipped comprehension task types are not counted as wrong answers. Pronunciation
 
 The Pronunciation area uses browser German Speech Synthesis where available. It does not record or grade the learner's voice, and does not save activity history.
 
-## Goethe B1 Lesen preparation\n\nThe dedicated **📖 B1 Lesen** navigation tab provides a focused warm-up with four original B1 reading tasks (course message, library notice, appointment change, and disrupted journey) and twelve questions. Guided mode gives immediate feedback; independent practice withholds answers until the end and then shows explanations. It is not a full exam simulation: Goethe B1 Lesen has five parts and lasts 65 minutes. The area links to the official model test. The English-language adverb guide covers time, frequency, place, manner and linking adverbs, plus reading cues such as *erst*, *schon*, *noch* and *spätestens*. Scores are kept locally per learner profile under `goethe-b1-lesen-adverbs-v1-<profileId>`. This is original practice material, not official Goethe content or an official score.\n\n## Tech stack
+## Goethe B1 Lesen preparation
+
+The **📖 B1 Lesen** tab keeps the four short reading exercises and their original 12 questions. Guided mode gives immediate feedback; independent short practice shows explanations at the end. The English-language adverb guide explains cues such as *erst*, *schon*, *noch* and *spätestens*. Short-practice results remain under `goethe-b1-lesen-adverbs-v1-<profileId>`.
+
+The separate practice exam has 30 original questions across five parts, an optional 65-minute countdown, and no correctness feedback before submission. The review shows scores by part, the relevant words from the text and why the correct option fits. The last 50 completed mock summaries are stored separately per learner in `goethe-b1-lesen-probe-v1-<profileId>`. Raw answers are not saved and unfinished rounds are not added to history. Compare the format with the [official Goethe model](https://bfu.goethe.de/b1_mod/lesen.php); the portal's material and scores are for practice only.
+
+## Tech stack
 
 - Vite 8 + TypeScript 6
 - Vitest 4 with happy-dom
@@ -169,7 +177,7 @@ A run has at most 200 unique requests, 2,048 output tokens per request, and a US
 
 Generation receipts are shipped in `public/audio/openai-generation.json`; `audio-inventory.json` records all 45 replacement files. API-returned transcripts are a structural check, not independent proof of audible pronunciation or pedagogical quality. The two original OpenAI preview voices passed Oliver's listening check; complete recordings and the additional discussion voices still require listening review.
 
-The confirmed study-plan target in the current data is **21 November 2026**. Writing and speaking examination modules are outside the present feature scope.
+The confirmed study-plan target in the current data is **21 November 2026**. Dedicated reading and speaking practice are documented separately. Writing exam preparation is not implemented.
 
 ## AI maintenance model
 
@@ -198,6 +206,8 @@ python scripts/openai-audio-preview.py --dry-run
 
 The **💬 B1 Sprechen** tab provides three original topic sets (leisure/sport, learning, neighbourhood/environment). Each covers collaborative planning, a structured presentation and feedback/questions. German instructions and optional phrase scaffolding are complemented by English help. Solo learners can alternate roles; partner practice is recommended.
 
+**Partnerprobe** adds separate learner and partner views. Open the same exercise set on both devices while on a call. The learner chooses one of two presentation topics and prepares alone for 15 minutes. The partner view offers prompts to introduce a change of plans and ask a follow-up question. Use the feedback checklist after the round. The views do not connect or synchronize; the conversation and feedback happen on your call.
+
 The listening navigation is labelled **🎧 B1 Hören** (internal `exam` IDs and existing storage keys remain unchanged). Writing preparation is not implemented.
 
-Speaking content lives in `src/data/goethe-b1-speaking.ts`; `src/ui/goethe-b1-speaking.ts` exports `renderGoetheB1Speaking()` and renders into `speaking-tab`, wired by `dashboard-bootstrap.ts`. Styles live in `src/ui/goethe-b1-speaking.css`. Notes and reflection checkboxes survive step navigation within a round only, and reset on area/profile/set changes or restart. No storage keys, microphone access, recordings, external services or automatic speech grading are added. Completion displays self-reflection, not an exam score. These are Goethe-B1-oriented practice tasks, not official material or a full timed simulation. German content and pedagogical quality require human review.
+Speaking content lives in `src/data/goethe-b1-speaking.ts`; `src/ui/goethe-b1-speaking.ts` exports `renderGoetheB1Speaking()` and renders into `speaking-tab`, wired by `dashboard-bootstrap.ts`. Styles live in `src/ui/goethe-b1-speaking.css`. Notes and reflection checkboxes survive step navigation within a round only, and reset on area/profile/set changes or restart. No storage keys, microphone access, recordings, external services or automatic speech grading are added. Completion displays self-reflection, not an exam score. The material and self-assessment are for Goethe B1 practice and are not official. German content and pedagogical quality require human review.

@@ -3,6 +3,7 @@
  * Original practice content; it is not official Goethe examination material.
  */
 import './goethe-b1-reading.css'
+import { attachReadingExam } from './goethe-b1-reading-exam'
 
 type Question = { prompt: string; options: string[]; answer: number; explanation: string }
 type ReadingTask = { title: string; text: string; questions: Question[]; focus: string }
@@ -65,6 +66,9 @@ const historyKey = (profileId: string) => 'goethe-b1-lesen-adverbs-v1-' + profil
 export function renderGoetheB1Reading(profileId: string): void {
   const host = document.getElementById('reading-tab')
   if (!host) return
+  const hostTarget = host
+  const previous = host.querySelector<HTMLElement>('[data-reading-exam-host]')
+  if (previous) previous.dispatchEvent(new Event('reading-exam-dispose'))
   let mode: Mode = 'guided'
   let taskIndex = 0
   let selected: Record<number, number> = {}
@@ -77,6 +81,7 @@ export function renderGoetheB1Reading(profileId: string): void {
     host.innerHTML = `<section class="reading-entry dashboard-card">
       <p class="card-kicker">GOETHE-ZERTIFIKAT B1 · LESEN</p>
       <h2>Lesen verstehen – Schritt für Schritt</h2>
+      <p><button class="btn secondary" type="button" data-reading-open-exam>Vollständigen Probetest öffnen</button></p>
       <p>Practice reading for key details, dates, reasons and instructions. The short grammar guide focuses on adverbs, one of Judith’s tricky topics.</p>
       <div class="reading-adverb-guide">
         <h3>Adverbs: quick guide</h3>
@@ -95,6 +100,13 @@ export function renderGoetheB1Reading(profileId: string): void {
         <nav class="reading-nav"><button class="btn secondary" data-reading-prev ${taskIndex === 0 ? 'disabled' : ''}>← Zurück</button><button class="btn primary" data-reading-next>${taskIndex === tasks.length - 1 ? 'Auswerten' : 'Nächster Text →'}</button></nav>`}
       <p class="reading-disclaimer">This focused reading practice is original practice material, not a full exam simulation or official Goethe content. Goethe B1 Lesen has five parts and 65 minutes. <a href="https://bfu.goethe.de/b1_mod/lesen.php" target="_blank" rel="noopener noreferrer">See the official Goethe model test</a>. Answers and progress stay in this browser.</p>
     </section>`
+    host.querySelector('[data-reading-open-exam]')?.addEventListener('click', () => {
+      const examHost = document.createElement('div')
+      examHost.dataset.readingExamHost = ''
+      hostTarget.replaceChildren(examHost)
+      attachReadingExam(examHost, profileId, show)
+      examHost.querySelector<HTMLElement>('h2')?.focus()
+    })
     host.querySelector<HTMLSelectElement>('[data-reading-mode]')?.addEventListener('change', e => { mode = (e.target as HTMLSelectElement).value as Mode; show() })
     host.querySelectorAll<HTMLInputElement>('input[type="radio"]').forEach(input => input.addEventListener('change', () => { selected[Number(input.name.replace('reading-q-', ''))] = Number(input.value); if (mode === 'guided') show() }))
     host.querySelector('[data-reading-prev]')?.addEventListener('click', () => { taskIndex--; show() })

@@ -78,6 +78,10 @@ These modules own the dedicated **B1 Hören** tab that `dashboard-bootstrap.ts` 
 
 The exam-like mode is intentionally not a wall-clock reproduction of an official 40-minute recording. It uses shortened preparation pauses, configured replay limits and a five-minute transfer phase. The material and scores must not be described as official Goethe content or formal assessment.
 
+### B1 Lesen
+
+`renderGoetheB1Reading(profileId)` mounts the reading area from `dashboard-bootstrap.ts`. The original guided/independent warm-up remains separate from the 30-question, five-part exam. `attachReadingExam(host, profileId, onBack)` in `src/ui/goethe-b1-reading-exam.ts` owns the timer, answers and submission review and withholds feedback until completion. Original prompts, possible answers and exact source evidence live in `src/data/goethe-b1-reading-exam.ts`. The countdown is optional and the per-part results are study feedback, not Goethe grading. Completed mock summaries use the separate `goethe-b1-lesen-probe-v1-<profileId>` localStorage key (newest 50; no raw answers). The warm-up key `goethe-b1-lesen-adverbs-v1-<profileId>` is unchanged.
+
 ### Goethe B1 data modules
 
 - `goethe-b1-part1.ts` exports the five short Set 1 clips and their ten questions.
@@ -448,6 +452,8 @@ Future work should preserve these unless there is a strong reason to change them
 
 The **💬 B1 Sprechen** tab provides three original topic sets (leisure/sport, learning, neighbourhood/environment). Each covers collaborative planning, a structured presentation and feedback/questions. German instructions and optional phrase scaffolding are complemented by English help. Solo learners can alternate roles; partner practice is recommended.
 
+**Partnerprobe** adds separate learner and partner views. Open the same exercise set on both devices while on a call. The learner chooses one of two presentation topics and prepares alone for 15 minutes. The partner view offers prompts to introduce a change of plans and ask a follow-up question. Use the feedback checklist after the round. The views do not connect or synchronize; the conversation and feedback happen on your call.
+
 The listening navigation is labelled **🎧 B1 Hören** (internal `exam` IDs and existing storage keys remain unchanged). Writing preparation is not implemented.
 
-Speaking content lives in `src/data/goethe-b1-speaking.ts`; `src/ui/goethe-b1-speaking.ts` exports `renderGoetheB1Speaking()` and renders into `speaking-tab`, wired by `dashboard-bootstrap.ts`. Styles live in `src/ui/goethe-b1-speaking.css`. Notes and reflection checkboxes survive step navigation within a round only, and reset on area/profile/set changes or restart. No storage keys, microphone access, recordings, external services or automatic speech grading are added. Completion displays self-reflection, not an exam score. These are Goethe-B1-oriented practice tasks, not official material or a full timed simulation. German content and pedagogical quality require human review.
+Speaking content lives in `src/data/goethe-b1-speaking.ts`; `src/ui/goethe-b1-speaking.ts` exports `renderGoetheB1Speaking()` and renders into `speaking-tab`, wired by `dashboard-bootstrap.ts`. `createSpeakingPartnerRound()` in `src/ui/goethe-b1-speaking-partner.ts` owns role-specific rendering, local timers and ephemeral feedback; each view keeps its own round state. Styles live in `src/ui/goethe-b1-speaking.css`. Notes and reflection checkboxes survive step navigation within a round only, and reset on area/profile/set changes or restart. No storage keys, microphone access, recordings, external services or automatic speech grading are added. Completion displays self-reflection, not an exam score. The material and self-assessment are for Goethe B1 practice and are not official. German content and pedagogical quality require human review.
