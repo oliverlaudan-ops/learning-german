@@ -90,7 +90,7 @@ All four sets have bundled synthetic MP3 recordings: 32 files in total. The brow
 
 The exam-like flow uses shortened preparation pauses and is not a time-faithful 40-minute official simulation. All scripts, questions and recordings are independently created study material.
 
-The confirmed target stored in the current study-plan data is **21 November 2026**. Reading and speaking practice are available in dedicated navigation areas; writing exam preparation remains future work.
+The confirmed target stored in the current study-plan data is **21 November 2026**. Reading and speaking practice are available in dedicated navigation areas. The reading area offers a full five-part, 30-question mock with a 65-minute option, separate from the adverb-focused short practice. The last 50 completed mocks per profile are saved separately under `goethe-b1-lesen-probe-v1-<profileId>`; the short-practice key is unchanged. Writing exam preparation remains future work.
 
 ## 3. Technical foundation
 
@@ -249,6 +249,8 @@ Before implementing new work:
 
 The **💬 B1 Sprechen** tab provides three original topic sets (leisure/sport, learning, neighbourhood/environment). Each covers collaborative planning, a structured presentation and feedback/questions. German instructions and optional phrase scaffolding are complemented by English help. Solo learners can alternate roles; partner practice is recommended.
 
+**Partnerprobe** adds separate learner and partner views. Open the same exercise set on both devices while on a call. The learner chooses one of two presentation topics and prepares alone for 15 minutes. The partner view offers prompts to introduce a change of plans and ask a follow-up question. Use the feedback checklist after the round. The views do not connect or synchronize; the conversation and feedback happen on your call.
+
 The listening navigation is labelled **🎧 B1 Hören** (internal `exam` IDs and existing storage keys remain unchanged). Writing preparation is not implemented.
 
-Speaking content lives in `src/data/goethe-b1-speaking.ts`; `src/ui/goethe-b1-speaking.ts` exports `renderGoetheB1Speaking()` and renders into `speaking-tab`, wired by `dashboard-bootstrap.ts`. Styles live in `src/ui/goethe-b1-speaking.css`. Notes and reflection checkboxes survive step navigation within a round only, and reset on area/profile/set changes or restart. No storage keys, microphone access, recordings, external services or automatic speech grading are added. Completion displays self-reflection, not an exam score. These are Goethe-B1-oriented practice tasks, not official material or a full timed simulation. German content and pedagogical quality require human review.
+Speaking content lives in `src/data/goethe-b1-speaking.ts`; `src/ui/goethe-b1-speaking.ts` exports `renderGoetheB1Speaking()` and renders into `speaking-tab`, wired by `dashboard-bootstrap.ts`. Styles live in `src/ui/goethe-b1-speaking.css`. Notes and reflection checkboxes survive step navigation within a round only, and reset on area/profile/set changes or restart. No storage keys, microphone access, recordings, external services or automatic speech grading are added. Completion displays self-reflection, not an exam score. The material and self-assessment are for Goethe B1 practice and are not official. German content and pedagogical quality require human review.

@@ -28,3 +28,35 @@ export const speakingParts = [
     phrases: ['Deine Präsentation fand ich interessant, besonders …', 'Ich habe noch eine Frage: …?', 'Danke für die Frage. Ich denke, dass …', 'Könntest du die Frage bitte wiederholen?'],
     checks: ['Ich habe konkretes Feedback gegeben.', 'Ich habe eine passende Frage gestellt.', 'Ich habe eine Rückfrage verständlich beantwortet.'] },
 ] as const
+
+
+/** New topics and cues used only in the partner rehearsal. */
+export const speakingPartnerSets = [
+  {
+    planCue: 'Sag nach dem ersten Vorschlag: „Die Fahrt darf für mich höchstens 10 Euro kosten. Finden wir eine günstigere Möglichkeit?“',
+    alternative: {
+      topic: 'Sind Freizeitangebote am Wochenende besser als unter der Woche?',
+      experience: 'Wann hast du zuletzt etwas in deiner Freizeit unternommen?',
+      country: 'Wann treffen sich Menschen in deinem Herkunftsland für gemeinsame Freizeitaktivitäten?',
+      question: 'Was würdest du jemandem empfehlen, der am Wochenende arbeiten muss?',
+    },
+  },
+  {
+    planCue: 'Sag nach dem ersten Vorschlag: „Samstag geht bei mir doch nicht. Können wir einen anderen Termin finden?“',
+    alternative: {
+      topic: 'Sollte man Fremdsprachen auch mit Lern-Apps üben?',
+      experience: 'Hast du schon einmal mit einer App oder einer Website gelernt?',
+      country: 'Welche Möglichkeiten zum Sprachenlernen nutzen Menschen in deinem Herkunftsland?',
+      question: 'Was kann eine Lerngruppe besser als eine App?',
+    },
+  },
+  {
+    planCue: 'Sag nach dem ersten Vorschlag: „Für Sonntag ist Regen angekündigt. Wo könnten wir den Flohmarkt dann machen?“',
+    alternative: {
+      topic: 'Sollten Nachbarn häufiger Dinge miteinander teilen?',
+      experience: 'Hast du schon einmal etwas ausgeliehen oder an jemanden verliehen?',
+      country: 'Wie helfen sich Nachbarn in deinem Herkunftsland?',
+      question: 'Welche Regeln würdest du vereinbaren, wenn Nachbarn Werkzeuge teilen?',
+    },
+  },
+] as const
