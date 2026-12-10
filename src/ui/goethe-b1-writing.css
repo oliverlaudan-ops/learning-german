@@ -1,0 +1,41 @@
+.writing-module {
+  max-width: 52rem;
+  margin: 1rem auto;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.writing-toolbar, .writing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  align-items: center;
+}
+.writing-toolbar { justify-content: space-between; font-variant-numeric: tabular-nums; }
+.writing-actions { margin: .5rem 0 1rem; }
+.writing-card, .writing-note {
+  padding: .8rem 1rem;
+  margin: 1rem 0;
+  border: 1px solid var(--border, #94a3b8);
+  border-radius: .65rem;
+}
+.writing-card summary { cursor: pointer; font-weight: 700; }
+.writing-card blockquote { margin-inline: 0; padding-inline-start: .8rem; border-inline-start: .2rem solid currentColor; }
+.writing-card textarea {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 9rem;
+  display: block;
+  margin: .35rem 0;
+  padding: .65rem;
+  border-radius: .45rem;
+  border: 1px solid var(--border, #94a3b8);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: max(1em, 16px);
+  resize: vertical;
+}
+.writing-prose { white-space: pre-wrap; }
+.writing-card fieldset { min-width: 0; margin: .75rem 0 0; border-radius: .45rem; }
+.writing-check { display: flex; align-items: baseline; gap: .55rem; padding: .4rem 0; }
+.writing-module [data-writing-warning]:empty { display: none; }

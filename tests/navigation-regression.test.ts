@@ -9,7 +9,7 @@ describe('primary navigation', () => {
     document.body.innerHTML = '<div id="app"></div>'
     initApp()
     enhanceDashboard()
-    const expected = ['dashboard', 'exam', 'reading', 'speaking', 'adverbs', 'review', 'learn', 'pronunciation', 'practice', 'stats']
+    const expected = ['dashboard', 'exam', 'reading', 'speaking', 'writing', 'adverbs', 'review', 'learn', 'pronunciation', 'practice', 'stats']
     const assertTabs = () => {
       for (const name of expected) {
         expect(document.querySelectorAll(`.tab[data-tab="${name}"]`)).toHaveLength(1)
@@ -22,6 +22,8 @@ describe('primary navigation', () => {
     expect(document.getElementById('speaking-tab')!.textContent).toContain('Gemeinsam etwas planen')
     document.querySelector<HTMLButtonElement>('[data-tab="reading"]')!.click()
     expect(document.getElementById('reading-tab')!.textContent).toContain('Lesen verstehen')
+    document.querySelector<HTMLButtonElement>('[data-tab="writing"]')!.click()
+    expect(document.getElementById('writing-tab')!.textContent).toContain('B1 Schreiben: vollständiger Probetest')
     document.querySelector<HTMLButtonElement>('[data-tab="dashboard"]')!.click()
     assertTabs()
     document.querySelector<HTMLButtonElement>('[data-tab="adverbs"]')!.click()

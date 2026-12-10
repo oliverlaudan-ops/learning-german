@@ -10,6 +10,7 @@ A personal German-learning portal for English speakers, built around practical A
 - **Vocabulary practice:** German↔English, audio dictation, sentence completion, and B1+ sentence typing.
 - **Grammar practice:** cloze and sentence-construction exercises across articles, cases, modal verbs, perfect tense, prefixes, subordinate clauses, Konjunktiv II, relative clauses, and more.
 - **Goethe B1 Lesen:** four short reading exercises, an adverb guide and a separate five-part practice exam with 30 questions.
+- **Goethe B1 Schreiben:** three original writing tasks, an optional 60-minute timer and a self-check.
 - **Goethe B1 Sprechen:** guided practice for all three tasks and a partner mode for live practice with a friend.
 - **Pronunciation:** a separate workshop with English explanations, German audio examples and self-check exercises for vowel length, umlauts, `ch`, consonants, stress and sentence melody. It is independent of B1 exam preparation.
 - **Smart review:** five-box Leitner spaced repetition with local review state.
@@ -48,6 +49,12 @@ The workshop lesson adds a free spoken summary; the complaint lesson adds a shor
 Skipped comprehension task types are not counted as wrong answers. Pronunciation practice is not presented as automated speech assessment.
 
 The Pronunciation area uses browser German Speech Synthesis where available. It does not record or grade the learner's voice, and does not save activity history.
+
+## Goethe B1 Schreiben preparation
+
+Open **✍️ B1 Schreiben** for a personal email, forum opinion and formal email (approximately 80/80/40 words). Choose a 60-minute simulation or practise without a timer. The time limit is total; 20/25/15 minutes are suggested task times. The model texts and task-specific self-checks only appear after submission or timeout. This is original practice, not an official exam or automated grade.
+
+Attempts belong to the active profile in the current page only. Navigation within the portal retains them, and timed attempts keep counting down. Reloading or closing the page discards all text. Nothing from this module is written to storage or sent to a service.
 
 ## Goethe B1 Lesen preparation
 

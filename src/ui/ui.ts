@@ -599,6 +599,7 @@ function renderDashboard(): void {
         <button class="tab" data-tab="exam" aria-label="B1 Prüfungsvorbereitung Hören">🎧 B1 Hören</button>
         <button class="tab" data-tab="reading">📖 B1 Lesen</button>
         <button class="tab" data-tab="speaking">💬 B1 Sprechen</button>
+        <button class="tab" data-tab="writing">✍️ B1 Schreiben</button>
         <button class="tab" data-tab="adverbs">🔎 Adverbs</button>
         <button class="tab" data-tab="review">Review ${dueCount > 0 ? `<span class="tab-badge">${dueCount}</span>` : ''}</button>
         <button class="tab" data-tab="learn">Learn</button>
@@ -666,6 +667,7 @@ function renderDashboard(): void {
       <main class="tab-content hidden" id="exam-tab"></main>
       <main class="tab-content hidden" id="reading-tab"></main>
       <main class="tab-content hidden" id="speaking-tab"></main>
+      <main class="tab-content hidden" id="writing-tab"></main>
       <main class="tab-content hidden" id="adverbs-tab"></main>
       <main class="tab-content hidden" id="review-tab"></main>
       <main class="tab-content hidden" id="learn-tab"></main>
