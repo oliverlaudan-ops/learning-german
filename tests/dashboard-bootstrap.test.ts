@@ -93,7 +93,8 @@ describe('enhanceDashboard — idempotency', () => {
     const dashboard = document.getElementById('dashboard-tab')!
     expect(exam.innerHTML).toContain('GOETHE-ZERTIFIKAT B1')
     expect(exam.innerHTML).toContain('data-goethe-full')
-    expect(exam.innerHTML).toContain('Your B1 Hören study plan')
+    expect(exam.innerHTML).toContain('Hören wiederholen')
+    expect(exam.innerHTML).not.toContain('21 November 2026')
     expect(dashboard.innerHTML).not.toContain('data-goethe-full')
   })
 

@@ -39,3 +39,14 @@
 .writing-card fieldset { min-width: 0; margin: .75rem 0 0; border-radius: .45rem; }
 .writing-check { display: flex; align-items: baseline; gap: .55rem; padding: .4rem 0; }
 .writing-module [data-writing-warning]:empty { display: none; }
+.writing-set-field { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin: .75rem 0; }
+.writing-set-field select {
+  max-width: 100%;
+  min-height: 2.5rem;
+  padding: .35rem .65rem;
+  border: 1px solid var(--border, #94a3b8);
+  border-radius: .45rem;
+  background: var(--surface, Canvas);
+  color: inherit;
+  font: inherit;
+}

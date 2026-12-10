@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { countWritingWords, writingTasks } from '../src/data/goethe-b1-writing'
+import { countWritingWords, writingSets } from '../src/data/goethe-b1-writing'
 import { disposeGoetheB1Writing, renderGoetheB1Writing } from '../src/ui/goethe-b1-writing'
 
 const host = () => document.querySelector<HTMLElement>('#writing-tab')!
@@ -21,15 +21,21 @@ afterEach(() => {
   disposeGoetheB1Writing()
   vi.useRealTimers()
   vi.restoreAllMocks()
+  vi.unstubAllGlobals()
   document.body.replaceChildren()
 })
 
 describe('B1 Schreiben', () => {
   it('uses the Goethe model timings and approximate lengths with original samples', () => {
-    expect(writingTasks.map(t => [t.minutes, t.words])).toEqual([[20, 80], [25, 80], [15, 40]])
-    for (const task of writingTasks) {
-      expect(Math.abs(countWritingWords(task.example) - task.words)).toBeLessThan(12)
+    expect(writingSets).toHaveLength(2)
+    for (const set of writingSets) {
+      expect(set.tasks.map(t => [t.minutes, t.words])).toEqual([[20, 80], [25, 80], [15, 40]])
+      for (const task of set.tasks) {
+        expect(Math.abs(countWritingWords(task.example) - task.words)).toBeLessThan(12)
+      }
     }
+    const situations = writingSets.flatMap(set => set.tasks.map(task => task.situation))
+    expect(new Set(situations).size).toBe(6)
     expect(countWritingWords('„Grüße!“ B1-Probe, wir üben.')).toBe(4)
     expect(countWritingWords(' \n …')).toBe(0)
   })
@@ -51,6 +57,46 @@ describe('B1 Schreiben', () => {
     expect(host().textContent).toContain('Hallo Alex!')
     expect(host().textContent).toContain('Ein möglicher Mustertext')
     expect(host().querySelectorAll('[data-writing-check]')).toHaveLength(12)
+  })
+
+  it('locks the selected set during an attempt and only reveals its own examples', () => {
+    const field = host().querySelector<HTMLSelectElement>('[data-writing-set]')!
+    expect(field.options).toHaveLength(2)
+    field.value = 'set-2'
+    field.dispatchEvent(new Event('change'))
+    click('[data-writing-start="untimed"]')
+    expect(host().querySelector('[data-writing-set]')).toBeNull()
+    expect(host().textContent).toContain('Kleidertausch')
+    expect(host().textContent).not.toContain('Ein möglicher Mustertext')
+
+    type('Mein Text zum Kleidertausch.')
+    disposeGoetheB1Writing()
+    renderGoetheB1Writing(profile)
+    expect(input().value).toBe('Mein Text zum Kleidertausch.')
+    click('[data-writing-task="1"]')
+    expect(host().textContent).toContain('Hausaufgaben')
+    expect(input().value).toBe('')
+    click('[data-writing-task="2"]')
+    expect(host().textContent).toContain('Fotokurs')
+
+    click('[data-writing-submit]')
+    click('[data-writing-final]')
+    expect(host().textContent).toContain('Übungssatz 2')
+    expect(host().textContent).toContain('Hallo Mina,')
+    expect(host().textContent).not.toContain('Hallo Alex,')
+    expect(host().querySelectorAll('[data-writing-check]')).toHaveLength(12)
+    const confirm = vi.fn().mockReturnValue(false)
+    vi.stubGlobal('confirm', confirm)
+    click('[data-writing-reset]')
+    expect(host().textContent).toContain('Mein Text zum Kleidertausch.')
+    confirm.mockReturnValue(true)
+    click('[data-writing-reset]')
+    const next = host().querySelector<HTMLSelectElement>('[data-writing-set]')!
+    next.value = 'set-1'
+    next.dispatchEvent(new Event('change'))
+    click('[data-writing-start="untimed"]')
+    expect(host().textContent).toContain('Reparaturcafé')
+    expect(input().value).toBe('')
   })
 
   it('confirms incomplete submission and renders text as inert text', () => {

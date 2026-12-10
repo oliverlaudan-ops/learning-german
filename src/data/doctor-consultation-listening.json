@@ -3,9 +3,9 @@
   "chapterId": "a2-ch3",
   "level": "B1",
   "title": "At the doctor's consultation",
-  "scenario": "Judith explains several symptoms to Dr Weber. Listen for how long they have lasted, what may have caused them and exactly how she should take the medicine.",
+  "scenario": "Mara explains several symptoms to Dr Weber. Listen for how long they have lasted, what may have caused them and exactly how she should take the medicine.",
   "lines": [
-    { "id": "line-1", "speaker": "Doctor", "german": "Guten Morgen, Frau Nakayima. Was führt Sie zu mir?", "english": "Good morning, Ms Nakayima. What brings you here?" },
+    { "id": "line-1", "speaker": "Doctor", "german": "Guten Morgen, Frau Berger. Was führt Sie zu mir?", "english": "Good morning, Ms Berger. What brings you here?" },
     { "id": "line-2", "speaker": "Patient", "german": "Seit drei Tagen habe ich Halsschmerzen. Seit gestern habe ich außerdem Fieber und Kopfschmerzen.", "english": "I have had a sore throat for three days. Since yesterday I have also had a fever and a headache." },
     { "id": "line-3", "speaker": "Doctor", "german": "Haben Sie auch Husten oder Schwierigkeiten beim Atmen?", "english": "Do you also have a cough or difficulty breathing?" },
     { "id": "line-4", "speaker": "Patient", "german": "Ich huste nur ein wenig. Beim Atmen habe ich keine Probleme, aber ich bin sehr müde.", "english": "I only cough a little. I have no trouble breathing, but I am very tired." },
@@ -21,12 +21,12 @@
     { "id": "line-14", "speaker": "Patient", "german": "Gut, vielen Dank für die Erklärung. Auf Wiedersehen.", "english": "All right, thank you very much for the explanation. Goodbye." }
   ],
   "trueFalse": [
-    { "statement": "Judith has had all her symptoms for three days.", "answer": false, "explanation": "The sore throat began three days ago, but the fever and headache began yesterday." },
+    { "statement": "Mara has had all her symptoms for three days.", "answer": false, "explanation": "The sore throat began three days ago, but the fever and headache began yesterday." },
     { "statement": "She has no difficulty breathing.", "answer": true, "explanation": "She says: ‘Beim Atmen habe ich keine Probleme.’" },
-    { "statement": "The doctor thinks that Judith probably has a viral infection.", "answer": true, "explanation": "The red throat and normal lungs suggest a virus infection." },
+    { "statement": "The doctor thinks that Mara probably has a viral infection.", "answer": true, "explanation": "The red throat and normal lungs suggest a virus infection." },
     { "statement": "The doctor immediately prescribes an antibiotic.", "answer": false, "explanation": "She explains that antibiotics do not help against viruses." },
-    { "statement": "Judith may take one tablet three times a day at most.", "answer": true, "explanation": "The instruction is ‘höchstens dreimal täglich eine Tablette’." },
-    { "statement": "Judith should return if she is not better by Friday.", "answer": true, "explanation": "The doctor asks her to come back if the symptoms have not improved by Friday." }
+    { "statement": "Mara may take one tablet three times a day at most.", "answer": true, "explanation": "The instruction is ‘höchstens dreimal täglich eine Tablette’." },
+    { "statement": "Mara should return if she is not better by Friday.", "answer": true, "explanation": "The doctor asks her to come back if the symptoms have not improved by Friday." }
   ],
   "gaps": [
     { "before": "Seit drei Tagen habe ich", "answer": "Halsschmerzen", "after": ".", "options": ["Halsschmerzen", "Bauchschmerzen", "Ohrenschmerzen"] },
@@ -36,12 +36,12 @@
     { "before": "Zwischen zwei Tabletten müssen mindestens", "answer": "sechs Stunden", "after": "liegen.", "options": ["sechs Stunden", "zwei Stunden", "zwölf Stunden"] }
   ],
   "sequence": [
-    { "id": "symptoms", "text": "Judith explains when her different symptoms began." },
+    { "id": "symptoms", "text": "Mara explains when her different symptoms began." },
     { "id": "questions", "text": "The doctor asks about coughing and breathing." },
-    { "id": "examination", "text": "The doctor examines Judith's throat and lungs." },
+    { "id": "examination", "text": "The doctor examines Mara's throat and lungs." },
     { "id": "assessment", "text": "The doctor explains that it is probably a viral infection." },
-    { "id": "medicine", "text": "Judith receives detailed instructions for the medicine." },
-    { "id": "sick-note", "text": "The doctor tells Judith to stay home through Thursday." },
+    { "id": "medicine", "text": "Mara receives detailed instructions for the medicine." },
+    { "id": "sick-note", "text": "The doctor tells Mara to stay home through Thursday." },
     { "id": "warning", "text": "The doctor explains when to call or return." }
   ],
   "practice": [

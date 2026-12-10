@@ -1,3 +1,4 @@
+import { renderB1DashboardPlan } from './b1-dashboard-plan'
 import type { CEFRLevel, Level, PlacementSnapshot, ProfileState, VocabWord } from '../types'
 
 export interface DashboardData {
@@ -178,6 +179,8 @@ export function renderDashboard(data: DashboardData): string {
           <span>day streak</span>
         </div>
       </div>
+
+      ${renderB1DashboardPlan(profile.id)}
 
       <div class="dashboard-grid">
         <article class="dashboard-card dashboard-continue${fromPlacement ? ' dashboard-continue--from-placement' : ''}">

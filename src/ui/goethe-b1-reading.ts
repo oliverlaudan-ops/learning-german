@@ -13,11 +13,11 @@ const tasks: ReadingTask[] = [
   {
     title: 'Eine Nachricht aus dem Sprachkurs',
     focus: 'time and frequency adverbs',
-    text: 'Hallo Judith, unser Deutschkurs findet nächste Woche ausnahmsweise am Mittwoch statt. Normalerweise treffen wir uns dienstags um 18 Uhr, aber unsere Lehrerin ist dann auf einer Fortbildung. Bitte komm diesmal schon um 17:30 Uhr, denn wir schreiben zuerst einen kurzen Lesetest. Danach besprechen wir gemeinsam die Ergebnisse. Wenn du später kommst, kannst du den Test leider nicht nachholen. Sag mir bitte spätestens morgen Bescheid, ob du dabei bist. Viele Grüße, Amina',
+    text: 'Hallo Mara, unser Deutschkurs findet nächste Woche ausnahmsweise am Mittwoch statt. Normalerweise treffen wir uns dienstags um 18 Uhr, aber unsere Lehrerin ist dann auf einer Fortbildung. Bitte komm diesmal schon um 17:30 Uhr, denn wir schreiben zuerst einen kurzen Lesetest. Danach besprechen wir gemeinsam die Ergebnisse. Wenn du später kommst, kannst du den Test leider nicht nachholen. Sag mir bitte spätestens morgen Bescheid, ob du dabei bist. Viele Grüße, Amina',
     questions: [
       { prompt: 'Wann findet der Kurs normalerweise statt?', options: ['Am Mittwoch.', 'Dienstags um 18 Uhr.', 'Jeden Morgen.'], answer: 1, explanation: '„Normalerweise“ describes what usually happens. The usual time is Tuesday at 18:00.' },
-      { prompt: 'Wann soll Judith diesmal kommen?', options: ['Um 17:30 Uhr.', 'Um 18:00 Uhr.', 'Am nächsten Morgen.'], answer: 0, explanation: '„Diesmal“ means this time. The message asks her to arrive at 17:30.' },
-      { prompt: 'Bis wann soll Judith antworten?', options: ['Spätestens morgen.', 'Erst nächste Woche.', 'Danach.'], answer: 0, explanation: '„Spätestens“ means by the latest / no later than.' },
+      { prompt: 'Wann soll Mara diesmal kommen?', options: ['Um 17:30 Uhr.', 'Um 18:00 Uhr.', 'Am nächsten Morgen.'], answer: 0, explanation: '„Diesmal“ means this time. The message asks her to arrive at 17:30.' },
+      { prompt: 'Bis wann soll Mara antworten?', options: ['Spätestens morgen.', 'Erst nächste Woche.', 'Danach.'], answer: 0, explanation: '„Spätestens“ means by the latest / no later than.' },
     ],
   },
   {
@@ -33,21 +33,21 @@ const tasks: ReadingTask[] = [
   {
     title: 'Eine Änderung beim Arzttermin',
     focus: 'cause, contrast and comparison',
-    text: 'Sehr geehrte Frau Nakayima, leider muss Ihr Termin am Donnerstag kurzfristig verschoben werden, da unsere Ärztin erkrankt ist. Wir können Ihnen stattdessen Freitagvormittag um 9:20 Uhr anbieten. Falls dieser Termin für Sie ungünstig ist, melden Sie sich bitte möglichst bald telefonisch. Am Nachmittag sind derzeit keine Termine frei. Eine kurze Rückmeldung per E-Mail ist ebenfalls möglich, wird aber möglicherweise erst am nächsten Arbeitstag gelesen.',
+    text: 'Sehr geehrte Frau Berger, leider muss Ihr Termin am Donnerstag kurzfristig verschoben werden, da unsere Ärztin erkrankt ist. Wir können Ihnen stattdessen Freitagvormittag um 9:20 Uhr anbieten. Falls dieser Termin für Sie ungünstig ist, melden Sie sich bitte möglichst bald telefonisch. Am Nachmittag sind derzeit keine Termine frei. Eine kurze Rückmeldung per E-Mail ist ebenfalls möglich, wird aber möglicherweise erst am nächsten Arbeitstag gelesen.',
     questions: [
-      { prompt: 'Warum wird der Termin verschoben?', options: ['Die Ärztin ist erkrankt.', 'Die Praxis ist umgezogen.', 'Frau Nakayima hat abgesagt.'], answer: 0, explanation: '„Da“ introduces the reason: the doctor is ill.' },
-      { prompt: 'Was soll Frau Nakayima tun, wenn Freitag nicht passt?', options: ['Möglichst bald anrufen.', 'Am Nachmittag einfach kommen.', 'Bis nächste Woche warten.'], answer: 0, explanation: '„Möglichst bald“ means as soon as possible.' },
+      { prompt: 'Warum wird der Termin verschoben?', options: ['Die Ärztin ist erkrankt.', 'Die Praxis ist umgezogen.', 'Frau Berger hat abgesagt.'], answer: 0, explanation: '„Da“ introduces the reason: the doctor is ill.' },
+      { prompt: 'Was soll Frau Berger tun, wenn Freitag nicht passt?', options: ['Möglichst bald anrufen.', 'Am Nachmittag einfach kommen.', 'Bis nächste Woche warten.'], answer: 0, explanation: '„Möglichst bald“ means as soon as possible.' },
       { prompt: 'Was ist der Unterschied zwischen Telefon und E-Mail?', options: ['E-Mails werden vielleicht später gelesen.', 'Telefonisch gibt es keine Termine.', 'E-Mails sind nur am Nachmittag möglich.'], answer: 0, explanation: '„Möglicherweise“ signals uncertainty: the email may not be read until the next working day.' },
     ],
   },
   {
     title: 'Eine Reise mit Hindernissen',
     focus: 'erst, schon, noch and trotzdem',
-    text: 'Hallo Amina, eigentlich wollte ich heute um 8 Uhr mit dem Zug nach Köln fahren. Als ich am Bahnhof ankam, war der Zug aber schon abgefahren. Der nächste Zug fuhr erst um 9:15 Uhr. Zuerst wollte ich deshalb zu Hause bleiben. Ich musste jedoch ein wichtiges Dokument abholen und bin trotzdem gefahren. In Köln hatte das Büro noch geöffnet, aber nur bis 12 Uhr. Ich kam um 11:50 Uhr dort an und bekam das Dokument rechtzeitig. Danach habe ich mich im Café nebenan ausgeruht. Liebe Grüße, Judith',
+    text: 'Hallo Amina, eigentlich wollte ich heute um 8 Uhr mit dem Zug nach Köln fahren. Als ich am Bahnhof ankam, war der Zug aber schon abgefahren. Der nächste Zug fuhr erst um 9:15 Uhr. Zuerst wollte ich deshalb zu Hause bleiben. Ich musste jedoch ein wichtiges Dokument abholen und bin trotzdem gefahren. In Köln hatte das Büro noch geöffnet, aber nur bis 12 Uhr. Ich kam um 11:50 Uhr dort an und bekam das Dokument rechtzeitig. Danach habe ich mich im Café nebenan ausgeruht. Liebe Grüße, Mara',
     questions: [
-      { prompt: 'Was war passiert, als Judith am Bahnhof ankam?', options: ['Ihr Zug war bereits abgefahren.', 'Der Zug fuhr erst um 9:15 Uhr ab.', 'Das Büro hatte schon geschlossen.'], answer: 0, explanation: '„Schon abgefahren“ means the train had already left when she arrived.' },
-      { prompt: 'Warum fuhr Judith trotzdem nach Köln?', options: ['Sie wollte im Café arbeiten.', 'Sie musste ein wichtiges Dokument abholen.', 'Sie wollte Amina am Bahnhof treffen.'], answer: 1, explanation: '„Trotzdem“ means nevertheless: despite the delay she still travelled because she needed the document.' },
-      { prompt: 'Was bedeutet „das Büro hatte noch geöffnet“ hier?', options: ['Das Büro war um 11:50 Uhr bereits geschlossen.', 'Das Büro öffnete erst um 12 Uhr.', 'Das Büro war um 11:50 Uhr weiterhin geöffnet.'], answer: 2, explanation: '„Noch geöffnet“ means still open. It closed at 12:00, so Judith arrived ten minutes before closing.' },
+      { prompt: 'Was war passiert, als Mara am Bahnhof ankam?', options: ['Ihr Zug war bereits abgefahren.', 'Der Zug fuhr erst um 9:15 Uhr ab.', 'Das Büro hatte schon geschlossen.'], answer: 0, explanation: '„Schon abgefahren“ means the train had already left when she arrived.' },
+      { prompt: 'Warum fuhr Mara trotzdem nach Köln?', options: ['Sie wollte im Café arbeiten.', 'Sie musste ein wichtiges Dokument abholen.', 'Sie wollte Amina am Bahnhof treffen.'], answer: 1, explanation: '„Trotzdem“ means nevertheless: despite the delay she still travelled because she needed the document.' },
+      { prompt: 'Was bedeutet „das Büro hatte noch geöffnet“ hier?', options: ['Das Büro war um 11:50 Uhr bereits geschlossen.', 'Das Büro öffnete erst um 12 Uhr.', 'Das Büro war um 11:50 Uhr weiterhin geöffnet.'], answer: 2, explanation: '„Noch geöffnet“ means still open. It closed at 12:00, so Mara arrived ten minutes before closing.' },
     ],
   },
 ]
@@ -82,7 +82,7 @@ export function renderGoetheB1Reading(profileId: string): void {
       <p class="card-kicker">GOETHE-ZERTIFIKAT B1 · LESEN</p>
       <h2>Lesen verstehen – Schritt für Schritt</h2>
       <p><button class="btn secondary" type="button" data-reading-open-exam>Vollständigen Probetest öffnen</button></p>
-      <p>Practice reading for key details, dates, reasons and instructions. The short grammar guide focuses on adverbs, one of Judith’s tricky topics.</p>
+      <p>Practice reading for key details, dates, reasons and instructions. The short grammar guide focuses on adverbs that can change the meaning of key details.</p>
       <div class="reading-adverb-guide">
         <h3>Adverbs: quick guide</h3>
         <p class="reading-note"><strong>An adverb adds information</strong> about when, where, how often, how, or why something happens. It usually does not change its form: <em>ein leiser Raum</em> (adjective) → <em>Bitte sprechen Sie leise</em> (adverb).</p>

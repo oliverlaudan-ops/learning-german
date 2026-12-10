@@ -24,7 +24,7 @@ describe('engagement upgrade', () => {
     const chapter = lessons.find((item) => item.id === 'a2-ch1')!
     const content = getLessonContent(chapter.id)!
 
-    renderGuidedSession(target, chapter, 'Real German', 'Judith')
+    renderGuidedSession(target, chapter, 'Real German', 'Mara')
 
     expect(target.textContent).toContain('Use German in Travel and Transport')
     expect(target.textContent).toContain('retrieval practice')
@@ -37,13 +37,13 @@ describe('engagement upgrade', () => {
     const chapter = lessons.find((item) => item.id === 'a2-ch1')!
     const content = getLessonContent(chapter.id)!
 
-    renderGuidedSession(target, chapter, 'Listen', 'Judith')
+    renderGuidedSession(target, chapter, 'Listen', 'Mara')
     expect(target.textContent).toContain(content.communication[0]!.german)
 
-    renderGuidedSession(target, chapter, 'Build', 'Judith')
+    renderGuidedSession(target, chapter, 'Build', 'Mara')
     expect(target.querySelector('[data-builder]')?.getAttribute('data-expected')).toBe(content.communication[1]!.german)
 
-    renderGuidedSession(target, chapter, 'Speak', 'Judith')
+    renderGuidedSession(target, chapter, 'Speak', 'Mara')
     expect(target.textContent).toContain(content.communication[2]!.german)
   })
 
@@ -52,20 +52,20 @@ describe('engagement upgrade', () => {
     const onComplete = vi.fn()
     ;(window as unknown as { startQuiz?: ReturnType<typeof vi.fn> }).startQuiz = vi.fn()
 
-    renderGuidedSession(target, chapter, 'Review', 'Judith', onComplete)
+    renderGuidedSession(target, chapter, 'Review', 'Mara', onComplete)
     target.querySelector<HTMLButtonElement>('[data-guided-review]')!.click()
 
     expect(onComplete).toHaveBeenCalledWith('a2-ch1')
   })
 
   it('persists guided completions without a storage migration', () => {
-    const profile = createEmptyProfile('judith', 'Judith', getLevels())
-    const state: AppState = { profiles: { judith: profile }, currentProfileId: 'judith' }
+    const profile = createEmptyProfile('mara', 'Mara', getLevels())
+    const state: AppState = { profiles: { mara: profile }, currentProfileId: 'mara' }
 
     recordGuidedLessonCompletion(state, { chapterId: 'a2-ch1', completedAt: 123456 })
 
     expect(profile.guidedLessonHistory).toEqual([{ chapterId: 'a2-ch1', completedAt: 123456 }])
     const persisted = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') as AppState
-    expect(persisted.profiles.judith.guidedLessonHistory).toEqual([{ chapterId: 'a2-ch1', completedAt: 123456 }])
+    expect(persisted.profiles.mara.guidedLessonHistory).toEqual([{ chapterId: 'a2-ch1', completedAt: 123456 }])
   })
 })

@@ -59,6 +59,67 @@ Sam Berger`,
   },
 ]
 
+const writingTasksSet2: readonly WritingTask[] = [
+  {
+    title: 'Persönliche E-Mail',
+    situation: 'Du hast bei einem Kleidertausch im Jugendzentrum mitgemacht. Deine Freundin Mina kennt die Veranstaltung noch nicht. Schreibe ihr eine E-Mail.',
+    points: [
+      'Erzähle, wie der Tausch organisiert war.',
+      'Beschreibe, was du dort gefunden hast und warum es dir gefällt.',
+      'Schlage vor, wann ihr gemeinsam zum nächsten Tausch gehen könnt.',
+    ],
+    words: 80, minutes: 20,
+    example: `Hallo Mina,
+
+gestern war ich beim Kleidertausch im Jugendzentrum. Am Eingang hat eine Frau meine mitgebrachten Sachen gezählt. Für jedes Kleidungsstück bekam ich eine Karte. Mit diesen Karten konnte ich an den Tischen andere Sachen aussuchen.
+
+Ich habe eine blaue Regenjacke gefunden. Sie ist leicht und passt in meinen Rucksack. Das ist praktisch, weil ich jeden Tag mit dem Fahrrad fahre.
+
+Der nächste Tausch findet am ersten Samstag im Mai statt. Wollen wir uns um elf Uhr vor dem Jugendzentrum treffen?
+
+Liebe Grüße
+Nora`,
+    compare: 'Prüfe, ob Mina nach deiner E-Mail versteht, wie der Tausch abläuft. Findet sie einen konkreten Treffpunkt oder eine Uhrzeit?',
+  },
+  {
+    title: 'Beitrag im Online-Forum',
+    situation: 'Im Forum deines Deutschkurses wird diskutiert: Sollen Erwachsene im Kurs Hausaufgaben bekommen? Du liest diesen Beitrag:',
+    quote: 'Hausaufgaben helfen mir, den Stoff zu wiederholen. Aber abends habe ich nach der Arbeit oft keine Zeit mehr. Im Kurs selbst lerne ich besser, weil ich Fragen stellen kann.',
+    points: ['Schreibe deine Meinung. Begründe sie und mach sie mit einem Beispiel verständlich.'],
+    words: 80, minutes: 25,
+    example: `Meiner Meinung nach sind kurze Hausaufgaben sinnvoll, aber sie sollten freiwillig sein. Viele Erwachsene haben nach der Arbeit oder mit kleinen Kindern wenig Zeit. Wer mehr üben möchte, sollte trotzdem eine Aufgabe bekommen.
+
+In meinem letzten Kurs konnten wir zum Beispiel zu Hause eine kurze Nachricht schreiben. Die Lehrerin hat in der nächsten Stunde zwei typische Fehler erklärt. Davon hatten auch alle etwas, die keine Nachricht geschrieben hatten.
+
+Deshalb würde ich nach jeder Stunde eine kleine Aufgabe anbieten. Länger als zehn Minuten sollte sie nicht dauern.`,
+    compare: 'Kann man deine Meinung sofort erkennen? Prüfe, ob dein Beispiel deine Begründung erklärt, statt sie nur zu wiederholen.',
+  },
+  {
+    title: 'Formelle E-Mail',
+    situation: 'Frau Scholz vom Bürgerzentrum erwartet dich am Dienstag zum Einführungsgespräch für einen Fotokurs. Du kannst erst am nächsten Tag kommen. Schreibe Frau Scholz eine kurze E-Mail.',
+    points: ['Entschuldige dich höflich und nenne den Grund für die Änderung.', 'Frage, ob ein Termin am Mittwoch möglich ist. Denk an Anrede und Gruß.'],
+    words: 40, minutes: 15,
+    example: `Sehr geehrte Frau Scholz,
+
+bitte entschuldigen Sie, dass ich am Dienstag nicht zum Einführungsgespräch kommen kann. Ich muss an diesem Tag länger arbeiten. Wäre am Mittwoch nach 16 Uhr ein Termin möglich? Vielen Dank für Ihre Rückmeldung.
+
+Mit freundlichen Grüßen
+Nora Klein`,
+    compare: 'Prüfe, ob Frau Scholz aus deiner Nachricht den neuen Tag und deinen Grund versteht. Sind Anrede und Schluss höflich und formell?',
+  },
+]
+
+export type WritingSet = {
+  id: string
+  label: string
+  tasks: readonly WritingTask[]
+}
+
+export const writingSets: readonly [WritingSet, ...WritingSet[]] = [
+  { id: 'set-1', label: 'Übungssatz 1', tasks: writingTasks },
+  { id: 'set-2', label: 'Übungssatz 2', tasks: writingTasksSet2 },
+]
+
 export const writingChecklist = [
   ['Aufgabe erfüllt', 'Ich habe zu allen geforderten Punkten etwas geschrieben und die richtige Textsorte gewählt.'],
   ['Zusammenhang', 'Meine Gedanken haben eine klare Reihenfolge. Wörter wie „weil“, „deshalb“ oder „trotzdem“ verbinden passende Sätze.'],

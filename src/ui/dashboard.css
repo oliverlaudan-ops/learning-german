@@ -40,3 +40,31 @@
 .dashboard-refresher-list { list-style:none; padding:0; margin:12px 0 0; display:flex; flex-wrap:wrap; gap:8px; }
 .placement-review-hint { color:var(--muted,#687386); font-size:.92rem; margin:8px 0 0; }
 @media (max-width: 760px) { .dashboard { padding:16px 12px 36px; } .dashboard-hero,.dashboard-review { flex-direction:column; align-items:flex-start; } .dashboard-grid,.level-progress-grid { grid-template-columns:1fr; } .dashboard-stats { grid-template-columns:repeat(2,1fr); } .dashboard-streak { align-self:stretch; justify-content:center; } }
+
+.b1-dashboard-plan {
+  display: grid;
+  gap: .85rem;
+  margin: 0 0 1rem;
+  min-width: 0;
+}
+.b1-dashboard-plan h2, .b1-dashboard-plan h3 { margin: .15rem 0 .4rem; }
+.b1-dashboard-plan p { margin: .25rem 0; }
+.b1-dashboard-focus {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: .75rem;
+}
+.b1-dashboard-focus article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .35rem;
+  padding: .8rem;
+  border: 1px solid var(--border, #94a3b8);
+  border-radius: .55rem;
+}
+.b1-dashboard-focus button { margin-top: auto; }
+.b1-dashboard-secondary, .b1-dashboard-date { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.b1-dashboard-date { margin: .6rem 0 .3rem; }
+.b1-dashboard-date input { max-width: 100%; font: inherit; }
+.b1-dashboard-plan summary { cursor: pointer; }

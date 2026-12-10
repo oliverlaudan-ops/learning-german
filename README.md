@@ -10,7 +10,7 @@ A personal German-learning portal for English speakers, built around practical A
 - **Vocabulary practice:** German↔English, audio dictation, sentence completion, and B1+ sentence typing.
 - **Grammar practice:** cloze and sentence-construction exercises across articles, cases, modal verbs, perfect tense, prefixes, subordinate clauses, Konjunktiv II, relative clauses, and more.
 - **Goethe B1 Lesen:** four short reading exercises, an adverb guide and a separate five-part practice exam with 30 questions.
-- **Goethe B1 Schreiben:** three original writing tasks, an optional 60-minute timer and a self-check.
+- **Goethe B1 Schreiben:** two original sets, an optional 60-minute timer and a self-check.
 - **Goethe B1 Sprechen:** guided practice for all three tasks and a partner mode for live practice with a friend.
 - **Pronunciation:** a separate workshop with English explanations, German audio examples and self-check exercises for vowel length, umlauts, `ch`, consonants, stress and sentence melody. It is independent of B1 exam preparation.
 - **Smart review:** five-box Leitner spaced repetition with local review state.
@@ -52,7 +52,7 @@ The Pronunciation area uses browser German Speech Synthesis where available. It 
 
 ## Goethe B1 Schreiben preparation
 
-Open **✍️ B1 Schreiben** for a personal email, forum opinion and formal email (approximately 80/80/40 words). Choose a 60-minute simulation or practise without a timer. The time limit is total; 20/25/15 minutes are suggested task times. The model texts and task-specific self-checks only appear after submission or timeout. This is original practice, not an official exam or automated grade.
+Open **✍️ B1 Schreiben** and choose one of two original sets. Each covers a personal email, forum opinion and formal email (approximately 80/80/40 words). Choose a 60-minute simulation or practise without a timer. The time limit is total; 20/25/15 minutes are suggested task times. The model texts and task-specific self-checks only appear after submission or timeout. This is original practice, not an official exam or automated grade.
 
 Attempts belong to the active profile in the current page only. Navigation within the portal retains them, and timed attempts keep counting down. Reloading or closing the page discards all text. Nothing from this module is written to storage or sent to a service.
 
@@ -144,7 +144,7 @@ The dedicated **🎧 B1 Hören** primary-navigation tab contains:
 - a focused Teil 1 practice with five short texts and ten questions;
 - four complete practice sets, each with 30 German-language questions across Parts 1–4;
 - guided and exam-like modes;
-- a dated study plan, daily recommendation and completion checkbox;
+- repeatable listening practice, per-part history and a daily completion checkbox;
 - per-part score summaries and practice-set coverage.
 
 The four-part practice contains eight texts per set: five short announcements, one presentation or guided tour, one extended conversation and one panel/radio discussion. Question totals are **10 / 5 / 7 / 8** for Parts 1–4.
@@ -184,7 +184,7 @@ A run has at most 200 unique requests, 2,048 output tokens per request, and a US
 
 Generation receipts are shipped in `public/audio/openai-generation.json`; `audio-inventory.json` records all 45 replacement files. API-returned transcripts are a structural check, not independent proof of audible pronunciation or pedagogical quality. The two original OpenAI preview voices passed Oliver's listening check; complete recordings and the additional discussion voices still require listening review.
 
-The confirmed study-plan target in the current data is **21 November 2026**. Dedicated reading and speaking practice are documented separately. Writing exam preparation is not implemented.
+The Dashboard links to all four B1 areas and highlights reading and writing. An optional exam date is stored only in the current browser profile. Listening remains available for review without a hard-coded countdown.
 
 ## AI maintenance model
 

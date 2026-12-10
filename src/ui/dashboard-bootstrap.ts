@@ -5,6 +5,7 @@ import { vocabulary } from '../data/vocabulary'
 import { getLevels } from '../data/lessons'
 import { getDueSrsWords } from '../srs/srs'
 import { renderDashboard } from './dashboard'
+import { bindB1DashboardPlan } from './b1-dashboard-plan'
 import { renderLearnExperience } from './lesson-ui'
 import { renderPlacementTest } from './placement-test'
 import { __getProfile, registerShowTabHook } from './ui'
@@ -31,6 +32,14 @@ function refreshDashboard(): void {
   const profile = __getProfile()
   const dueCount = getDueSrsWords(vocabulary, profile.srsState).length
   target.innerHTML = renderDashboard({ profile, levels, vocabulary, dueCount })
+  bindB1DashboardPlan(target, profile.id, tab => {
+    showTab(tab)
+    const heading = document.querySelector<HTMLElement>(`#${tab}-tab h2`)
+    if (heading) {
+      heading.tabIndex = -1
+      heading.focus()
+    }
+  })
 
   target.querySelectorAll<HTMLElement>('[data-dashboard-action="review"]').forEach((button) => {
     button.addEventListener('click', () => showTab('review'))
