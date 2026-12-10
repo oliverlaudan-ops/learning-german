@@ -15,6 +15,7 @@ import { renderPronunciation } from './pronunciation'
 import { renderAdverbWorkshop } from './adverb-workshop'
 import { renderGoetheB1Reading } from './goethe-b1-reading'
 import { renderGoetheB1Speaking } from './goethe-b1-speaking'
+import { disposeGoetheB1Writing, renderGoetheB1Writing } from './goethe-b1-writing'
 
 const levels = getLevels()
 const listeningOnlyChapterIds = new Set(['b1-ch1'])
@@ -106,10 +107,12 @@ export function enhanceDashboard(): void {
   if (unregisterShowTabHook) unregisterShowTabHook()
   unregisterShowTabHook = registerShowTabHook((tabName) => {
     disposeListeningLesson()
+    disposeGoetheB1Writing()
     if (tabName === 'dashboard') refreshDashboard()
     else if (tabName === 'exam') refreshExam()
     else if (tabName === 'adverbs') renderAdverbWorkshop()
     else if (tabName === 'speaking') renderGoetheB1Speaking()
+    else if (tabName === 'writing') renderGoetheB1Writing(__getProfile().id)
     else if (tabName === 'reading') renderGoetheB1Reading(__getProfile().id)
     else if (tabName === 'pronunciation') renderPronunciation(document.getElementById('pronunciation-tab'))
     else if (tabName === 'learn') {
