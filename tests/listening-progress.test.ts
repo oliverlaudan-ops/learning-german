@@ -73,8 +73,8 @@ describe('advanced listening progress', () => {
 
   it('persists results on the active profile without requiring a state migration', () => {
     const levels = getLevels()
-    const profile = createEmptyProfile('judith', 'Judith', levels)
-    const state: AppState = { profiles: { judith: profile }, currentProfileId: 'judith' }
+    const profile = createEmptyProfile('mara', 'Mara', levels)
+    const state: AppState = { profiles: { mara: profile }, currentProfileId: 'mara' }
     const result: ListeningResult = {
       lessonId: 'doctor-appointment-v1',
       chapterId: 'a2-ch3',
@@ -94,7 +94,7 @@ describe('advanced listening progress', () => {
 
     expect(profile.listeningHistory).toEqual([result])
     const persisted = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') as AppState
-    expect(persisted.profiles.judith.listeningHistory).toEqual([result])
+    expect(persisted.profiles.mara.listeningHistory).toEqual([result])
   })
 
   it('does not treat skipped comprehension tasks as wrong answers', () => {
