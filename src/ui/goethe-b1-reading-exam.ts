@@ -1,6 +1,6 @@
-import { readingExamParts, type ExamPart, type ExamQuestion } from '../data/goethe-b1-reading-exam'
+import { type ExamPart, type ExamQuestion } from '../data/goethe-b1-reading-exam'
+import { readingExamSets } from '../data/goethe-b1-reading-exam-sets'
 
-const examId = 'lindenau-1'
 const seconds = 65 * 60
 type ExamMode = 'timed' | 'untimed'
 type FinishReason = 'submitted' | 'timeout'
@@ -11,10 +11,6 @@ type ExamHistory = {
 
 const key = (profileId: string) => 'goethe-b1-lesen-probe-v1-' + profileId
 const escape = (s: string) => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!))
-const questionStart = readingExamParts.map((_, pi) =>
-  readingExamParts.slice(0, pi).reduce((n, part) => n + part.questions.length, 0)
-)
-const total = readingExamParts.reduce((n, part) => n + part.questions.length, 0)
 const clockText = (remaining: number) => `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, '0')}`
 const answerLabel = (question: ExamQuestion, index: number, part: ExamPart) =>
   question.options.length === 3 && !part.matching
@@ -25,7 +21,7 @@ function getHistory(profileId: string): ExamHistory[] {
   try {
     const data: unknown = JSON.parse(localStorage.getItem(key(profileId)) ?? '[]')
     if (!Array.isArray(data)) return []
-    return data.filter((x): x is ExamHistory => x && x.setId === examId &&
+    return data.filter((x): x is ExamHistory => x && readingExamSets.some(set => set.id === x.setId) &&
       Number.isFinite(x.score) && Number.isFinite(x.total) && Number.isFinite(x.completedAt))
   } catch { return [] }
 }
@@ -37,6 +33,11 @@ function saveHistory(profileId: string, attempt: ExamHistory): void {
 }
 
 export function attachReadingExam(host: HTMLElement, profileId: string, onBack: () => void): void {
+  let selected = readingExamSets[0]
+  let readingExamParts = selected.parts
+  const questionStart = () => readingExamParts.map((_, pi) =>
+    readingExamParts.slice(0, pi).reduce((n, part) => n + part.questions.length, 0))
+  const total = readingExamParts.reduce((n, part) => n + part.questions.length, 0)
   let index = 0
   let mode: ExamMode | undefined
   let answers: (number | undefined)[] = new Array(total).fill(undefined)
@@ -66,11 +67,11 @@ export function attachReadingExam(host: HTMLElement, profileId: string, onBack: 
     stop()
     confirmation = undefined
     const parts = readingExamParts.map((part, pi) => ({
-      score: part.questions.filter((q, qi) => hit(q, questionStart[pi]! + qi)).length,
+      score: part.questions.filter((q, qi) => hit(q, questionStart()[pi]! + qi)).length,
       total: part.questions.length,
     }))
     result = {
-      setId: examId, mode, reason, completedAt: Date.now(),
+      setId: selected.id, mode, reason, completedAt: Date.now(),
       score: parts.reduce((n, p) => n + p.score, 0), total, parts,
     }
     saveHistory(profileId, result)
@@ -113,12 +114,13 @@ export function attachReadingExam(host: HTMLElement, profileId: string, onBack: 
 
   function intro() {
     const history = getHistory(profileId)
-    const last = history[history.length - 1]
+    const last = history.filter(x => x.setId === selected.id).pop()
     return `
       <h2 tabindex="-1" data-reading-exam-heading>B1 Lesen: vollständiger Probetest</h2>
-      <p>Ein Übungssatz mit fünf Teilen und ${total} Fragen. Du bekommst die Lösungen erst nach der Abgabe.</p>
+      <p>${readingExamSets.length} Übungssätze mit jeweils fünf Teilen und ${total} Fragen. Du bekommst die Lösungen erst nach der Abgabe.</p>
       <p>In der Prüfung stehen dir insgesamt 65 Minuten zur Verfügung. Du kannst zwischen den Teilen wechseln. Für eine möglichst realistische Probe arbeitest du ohne Wörterbuch und ohne Übersetzungshilfe.</p>
       <p class="reading-note">Bleibe während des Versuchs im Bereich B1 Lesen und wechsle nicht das Profil. Unvollständige Versuche werden nicht gespeichert. Abgegebene Ergebnisse bleiben in diesem Browser.</p>
+      <p><label>Übungssatz <select data-reading-exam-set>${readingExamSets.map(set => `<option value="${set.id}" ${set.id === selected.id ? 'selected' : ''}>${set.label}</option>`).join('')}</select></label></p>
       ${last ? `<p>Letzter Versuch: <strong>${last.score} / ${last.total}</strong></p>` : ''}
       <div class="reading-exam-actions">
         <button class="btn primary" type="button" data-reading-exam-start="timed">Probetest mit 65 Minuten starten</button>
@@ -136,7 +138,7 @@ export function attachReadingExam(host: HTMLElement, profileId: string, onBack: 
       ${readingExamParts.map((part, pi) => `<section class="reading-review reading-exam-review" id="reading-exam-review-${pi + 1}">
         <h3>Teil ${pi + 1}: ${escape(part.title)}</h3>
         ${part.questions.map((q, qi) => {
-          const n = questionStart[pi]! + qi
+          const n = questionStart()[pi]! + qi
           const a = answers[n]
           return `<article class="reading-exam-review-item">
             <h4>${n + 1}. ${escape(q.prompt)}</h4>
@@ -165,7 +167,7 @@ export function attachReadingExam(host: HTMLElement, profileId: string, onBack: 
       <p>${escape(part.instructions)} Richtzeit: ${part.minutes} Minuten.</p>
       <div class="reading-exam-texts">${part.texts.map((t, i) => `<article class="reading-text"><h3>${escape(t.title)}</h3>${index === 1 ? `<p><strong>Fragen ${i === 0 ? '7–9' : '10–12'}</strong></p>` : ''}${t.body.split('\n\n').map(p => `<p>${escape(p)}</p>`).join('')}</article>`).join('')}</div>
       ${part.questions.map((q, qi) => {
-        const n = questionStart[index]! + qi
+        const n = questionStart()[index]! + qi
         if (part.matching) return `<div class="reading-question reading-exam-select"><label for="reading-exam-q-${n}"><strong>${n + 1}. ${escape(q.prompt)}</strong></label><select id="reading-exam-q-${n}" data-reading-exam-answer="${n}"><option value="">Antwort wählen</option>${q.options.map((option, oi) => `<option value="${oi}" ${answers[n] === oi ? 'selected' : ''}>${escape(option)}</option>`).join('')}</select></div>`
         return `<fieldset class="reading-question"><legend>${n + 1}. ${escape(q.prompt)}</legend>
           ${q.options.map((_, oi) => `<label><input type="radio" name="reading-exam-q-${n}" data-reading-exam-answer="${n}" value="${oi}" ${answers[n] === oi ? 'checked' : ''}> ${escape(answerLabel(q, oi, part))}</label>`).join('')}
@@ -184,6 +186,13 @@ export function attachReadingExam(host: HTMLElement, profileId: string, onBack: 
 
   function show() {
     host.innerHTML = `<section class="reading-entry reading-exam dashboard-card" lang="de"><p class="card-kicker">GOETHE-ZERTIFIKAT B1 · LESEN</p>${result ? review() : mode ? exercise() : intro()}${links}</section>`
+    host.querySelector<HTMLSelectElement>('[data-reading-exam-set]')?.addEventListener('change', event => {
+      const id = (event.target as HTMLSelectElement).value
+      selected = readingExamSets.find(set => set.id === id) ?? readingExamSets[0]
+      readingExamParts = selected.parts
+      show()
+      host.querySelector<HTMLElement>('[data-reading-exam-set]')?.focus()
+    })
     host.querySelectorAll<HTMLButtonElement>('[data-reading-exam-start]').forEach(button => button.addEventListener('click', () => start(button.dataset.readingExamStart as ExamMode)))
     host.querySelectorAll<HTMLButtonElement>('[data-reading-exam-part]').forEach(button => button.addEventListener('click', () => {
       index = Number(button.dataset.readingExamPart)

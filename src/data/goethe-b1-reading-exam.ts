@@ -17,13 +17,13 @@ export type ExamPart = {
   matching?: true
 }
 
-const tf = ['Richtig', 'Falsch'] as const
-const yesNo = ['Ja', 'Nein'] as const
-const ads = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', '0 – keine Anzeige'] as const
-function q(prompt: string, options: readonly string[], correct: number, explanation: string, ...evidence: Evidence[]): ExamQuestion {
+export const tf = ['Richtig', 'Falsch'] as const
+export const yesNo = ['Ja', 'Nein'] as const
+export const ads = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', '0 – keine Anzeige'] as const
+export function q(prompt: string, options: readonly string[], correct: number, explanation: string, ...evidence: Evidence[]): ExamQuestion {
   return { prompt, options, correct, explanation, evidence }
 }
-const e = (textId: string, quote: string): Evidence => ({ textId, quote })
+export const e = (textId: string, quote: string): Evidence => ({ textId, quote })
 
 export const readingExamParts: readonly ExamPart[] = [
   {

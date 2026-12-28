@@ -9,8 +9,8 @@ A personal German-learning portal for English speakers, built around practical A
 - **Placement check:** 21-question in-app diagnostic across A1, A2, and B1 with chapter-level recommendations and optional refreshers. It is a learning recommendation, not an official CEFR exam.
 - **Vocabulary practice:** German↔English, audio dictation, sentence completion, and B1+ sentence typing.
 - **Grammar practice:** cloze and sentence-construction exercises across articles, cases, modal verbs, perfect tense, prefixes, subordinate clauses, Konjunktiv II, relative clauses, and more.
-- **Goethe B1 Lesen:** four short reading exercises, an adverb guide and a separate five-part practice exam with 30 questions.
-- **Goethe B1 Schreiben:** two original sets, an optional 60-minute timer and a self-check.
+- **Goethe B1 Lesen:** four short reading exercises, an adverb guide and two separate five-part practice exams with 30 questions each.
+- **Goethe B1 Schreiben:** four original sets, an optional 60-minute timer and a self-check.
 - **Goethe B1 Sprechen:** guided practice for all three tasks and a partner mode for live practice with a friend.
 - **Pronunciation:** a separate workshop with English explanations, German audio examples and self-check exercises for vowel length, umlauts, `ch`, consonants, stress and sentence melody. It is independent of B1 exam preparation.
 - **Smart review:** five-box Leitner spaced repetition with local review state.
@@ -52,7 +52,7 @@ The Pronunciation area uses browser German Speech Synthesis where available. It 
 
 ## Goethe B1 Schreiben preparation
 
-Open **✍️ B1 Schreiben** and choose one of two original sets. Each covers a personal email, forum opinion and formal email (approximately 80/80/40 words). Choose a 60-minute simulation or practise without a timer. The time limit is total; 20/25/15 minutes are suggested task times. The model texts and task-specific self-checks only appear after submission or timeout. This is original practice, not an official exam or automated grade.
+Open **✍️ B1 Schreiben** and choose one of four original sets. Each covers a personal email, forum opinion and formal email (approximately 80/80/40 words). Choose a 60-minute simulation or practise without a timer. The time limit is total; 20/25/15 minutes are suggested task times. The model texts and task-specific self-checks only appear after submission or timeout. This is original practice, not an official exam or automated grade.
 
 Attempts belong to the active profile in the current page only. Navigation within the portal retains them, and timed attempts keep counting down. Reloading or closing the page discards all text. Nothing from this module is written to storage or sent to a service.
 
@@ -60,7 +60,7 @@ Attempts belong to the active profile in the current page only. Navigation withi
 
 The **📖 B1 Lesen** tab keeps the four short reading exercises and their original 12 questions. Guided mode gives immediate feedback; independent short practice shows explanations at the end. The English-language adverb guide explains cues such as *erst*, *schon*, *noch* and *spätestens*. Short-practice results remain under `goethe-b1-lesen-adverbs-v1-<profileId>`.
 
-The separate practice exam has 30 original questions across five parts, an optional 65-minute countdown, and no correctness feedback before submission. The review shows scores by part, the relevant words from the text and why the correct option fits. The last 50 completed mock summaries are stored separately per learner in `goethe-b1-lesen-probe-v1-<profileId>`. Raw answers are not saved and unfinished rounds are not added to history. Compare the format with the [official Goethe model](https://bfu.goethe.de/b1_mod/lesen.php); the portal's material and scores are for practice only.
+Each of the two practice exams has 30 original questions across five parts, an optional 65-minute countdown, and no correctness feedback before submission. The review shows scores by part, the relevant words from the text and why the correct option fits. The last 50 completed mock summaries are stored separately per learner in `goethe-b1-lesen-probe-v1-<profileId>`. Raw answers are not saved and unfinished rounds are not added to history. Compare the format with the [official Goethe model](https://bfu.goethe.de/b1_mod/lesen.php); the portal's material and scores are for practice only.
 
 ## Tech stack
 
@@ -215,6 +215,6 @@ The **💬 B1 Sprechen** tab provides three original topic sets (leisure/sport, 
 
 **Partnerprobe** adds separate learner and partner views. Open the same exercise set on both devices while on a call. The learner chooses one of two presentation topics and prepares alone for 15 minutes. The partner view offers prompts to introduce a change of plans and ask a follow-up question. Use the feedback checklist after the round. The views do not connect or synchronize; the conversation and feedback happen on your call.
 
-The listening navigation is labelled **🎧 B1 Hören** (internal `exam` IDs and existing storage keys remain unchanged). Writing preparation is not implemented.
+The listening navigation is labelled **🎧 B1 Hören** (internal `exam` IDs and existing storage keys remain unchanged). Writing preparation lives in the separate B1 Schreiben area.
 
 Speaking content lives in `src/data/goethe-b1-speaking.ts`; `src/ui/goethe-b1-speaking.ts` exports `renderGoetheB1Speaking()` and renders into `speaking-tab`, wired by `dashboard-bootstrap.ts`. Styles live in `src/ui/goethe-b1-speaking.css`. Notes and reflection checkboxes survive step navigation within a round only, and reset on area/profile/set changes or restart. No storage keys, microphone access, recordings, external services or automatic speech grading are added. Completion displays self-reflection, not an exam score. The material and self-assessment are for Goethe B1 practice and are not official. German content and pedagogical quality require human review.

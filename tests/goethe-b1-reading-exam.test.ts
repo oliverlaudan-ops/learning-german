@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { readingExamParts } from '../src/data/goethe-b1-reading-exam'
+import { readingExamSets } from '../src/data/goethe-b1-reading-exam-sets'
 import { initApp } from '../src/ui/ui'
 import { enhanceDashboard } from '../src/ui/dashboard-bootstrap'
 import { renderGoetheB1Reading } from '../src/ui/goethe-b1-reading'
@@ -31,7 +31,7 @@ describe('Goethe B1 reading practice exam', () => {
     vi.useRealTimers()
   })
 
-  it('uses the five model formats, their 30 answer slots and exact source evidence', () => {
+  it.each(readingExamSets)('$label uses the five model formats, 30 answer slots and exact source evidence', ({ parts: readingExamParts }) => {
     expect(readingExamParts.map(p => p.questions.length)).toEqual([6, 6, 7, 7, 4])
     expect(readingExamParts.map(p => p.minutes)).toEqual([10, 20, 10, 15, 10])
     expect(readingExamParts[2]!.texts).toHaveLength(10)
@@ -86,6 +86,23 @@ describe('Goethe B1 reading practice exam', () => {
     expect(examHistory('test-student')[0].parts[2]).toEqual({ score: 1, total: 7 })
     expect(examHistory('other')).toHaveLength(0)
     expect(localStorage.getItem(warmupHistory('test-student'))).toBe('[{"score":7}]')
+  })
+
+  it('runs the second set and keeps each set\'s history', () => {
+    setup()
+    start('untimed')
+    click('[data-reading-exam-confirm="submit"]')
+    click('[data-reading-exam-apply]')
+    click('[data-reading-exam-intro]')
+    changeAnswer('[data-reading-exam-set]', 'weidenfeld-2')
+    expect(host().textContent).not.toContain('Letzter Versuch')
+    start('untimed')
+    expect(host().textContent).toContain('Fahrrad zur Arbeit')
+    changeAnswer('[data-reading-exam-answer="0"][value="1"]')
+    click('[data-reading-exam-confirm="submit"]')
+    click('[data-reading-exam-apply]')
+    expect(host().textContent).toContain('Auswertung: 1 / 30')
+    expect(examHistory('test-student').map((x: { setId: string }) => x.setId)).toEqual(['lindenau-1', 'weidenfeld-2'])
   })
 
   it('starts at 65 minutes and automatically submits exactly once on timeout', () => {
