@@ -105,3 +105,7 @@ Added data-driven speaking practice, three topic sets, three task stages, option
 ## B1 reading mock and partner speaking practice — 2026-12-03
 
 Added a five-part original reading mock with evidence-based feedback and role-specific partner speaking practice. README, CONTEXT and ARCHITECTURE distinguish these from the preserved short/guided modes. There is no official assessment, speech recording or new external service. German wording and pedagogical quality remain subject to human review.
+
+## Second reading mock and two more writing sets — 2026-12-28
+
+Added reading set `weidenfeld-2` with a set selector and writing sets 3 and 4. Storage keys are unchanged; reading history now keeps entries of both sets (newest 50 in total). AI-written German content, human language and pedagogy review still pending.

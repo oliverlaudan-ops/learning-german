@@ -27,7 +27,7 @@ afterEach(() => {
 
 describe('B1 Schreiben', () => {
   it('uses the Goethe model timings and approximate lengths with original samples', () => {
-    expect(writingSets).toHaveLength(2)
+    expect(writingSets).toHaveLength(4)
     for (const set of writingSets) {
       expect(set.tasks.map(t => [t.minutes, t.words])).toEqual([[20, 80], [25, 80], [15, 40]])
       for (const task of set.tasks) {
@@ -35,7 +35,7 @@ describe('B1 Schreiben', () => {
       }
     }
     const situations = writingSets.flatMap(set => set.tasks.map(task => task.situation))
-    expect(new Set(situations).size).toBe(6)
+    expect(new Set(situations).size).toBe(12)
     expect(countWritingWords('„Grüße!“ B1-Probe, wir üben.')).toBe(4)
     expect(countWritingWords(' \n …')).toBe(0)
   })
@@ -61,7 +61,7 @@ describe('B1 Schreiben', () => {
 
   it('locks the selected set during an attempt and only reveals its own examples', () => {
     const field = host().querySelector<HTMLSelectElement>('[data-writing-set]')!
-    expect(field.options).toHaveLength(2)
+    expect(field.options).toHaveLength(4)
     field.value = 'set-2'
     field.dispatchEvent(new Event('change'))
     click('[data-writing-start="untimed"]')
